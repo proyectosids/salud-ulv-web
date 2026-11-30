@@ -1,0 +1,179 @@
+/* Perfil: tarjetas en dos columnas. Las ventanas usan shared/components/modal. */
+.profile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 1100px;
+}
+
+.profile h1,
+.profile h2,
+.profile header p {
+    margin: 0;
+}
+
+.profile h1,
+.profile h2 {
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+.profile h1 {
+    font-size: var(--font-display);
+    line-height: 1.25;
+}
+
+.profile h2 {
+    font-size: var(--font-title);
+}
+
+.profile .card h2 {
+    margin-bottom: var(--space-sm);
+}
+
+.profile-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.profile .profile-heading h2 {
+    margin: 0;
+}
+
+.profile-heading p {
+    margin: 0;
+    font-size: var(--font-caption);
+    overflow-wrap: anywhere;
+}
+
+.profile-avatar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--color-tertiary);
+    color: var(--color-on-dark);
+    font-size: var(--font-title);
+    font-weight: 700;
+}
+
+.profile-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    align-items: start;
+}
+
+.profile-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    min-width: 0;
+}
+
+.profile-row {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: var(--space-sm) var(--space-xs);
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-caption);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profile h2 + .profile-row {
+    border-top: 0;
+}
+
+.profile-row:hover {
+    background: var(--color-background);
+}
+
+.profile-row-danger {
+    color: var(--color-danger);
+}
+
+.profile-row:focus-visible,
+.profile-palette:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+.profile-label {
+    margin: var(--space-md) 0 var(--space-xs);
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+}
+
+.profile-note {
+    margin: var(--space-sm) 0 0;
+    font-size: var(--font-details);
+}
+
+.profile-palettes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: var(--space-sm);
+}
+
+.profile-palette {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-xs);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-details);
+    cursor: pointer;
+}
+
+.profile-palette[aria-pressed="true"] {
+    border-color: var(--color-secondary);
+    background: var(--color-background);
+    font-weight: 700;
+}
+
+.profile-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+/* El texto usa el color de la superficie para leerse en claro y en oscuro. */
+.button.profile-danger-button {
+    background: var(--color-danger);
+    color: var(--color-surface);
+}
+
+.button.profile-danger-button:disabled {
+    cursor: default;
+}
+
+.about h3 {
+    margin: var(--space-md) 0 var(--space-xs);
+    font-size: var(--font-body);
+}
+
+.about p {
+    margin: 0 0 var(--space-sm);
+}
+

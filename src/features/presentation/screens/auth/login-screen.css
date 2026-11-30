@@ -1,0 +1,132 @@
+/* Pantalla completa, con el contenido centrado. */
+.login {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+    padding: var(--space-md);
+    color: var(--color-text-secondary);
+    font-family: var(--font-family);
+}
+
+/* Foto del campus con degradado azul del tema en las esquinas
+   inferior izquierda y superior derecha. Fija: cubre toda la ventana. */
+.login::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top right,
+            var(--color-tertiary) 0%,
+            color-mix(in srgb, var(--color-tertiary) 60%, transparent) 20%,
+            transparent 45%,
+            transparent 55%,
+            color-mix(in srgb, var(--color-tertiary) 60%, transparent) 80%,
+            var(--color-tertiary) 100%),
+        url("../../../../assets/login-background.jpg") center / cover no-repeat,
+        var(--color-background);
+}
+
+.login-content {
+    display: grid;
+    /* Columna de logos a la izquierda y tarjeta casi cuadrada a la derecha. */
+    grid-template-columns: 240px minmax(0, 540px);
+    justify-content: center;
+    gap: var(--space-md);
+    width: 100%;
+}
+
+.login-content .card {
+    padding: var(--space-lg) var(--space-xxl);
+}
+
+/* Columna con los dos logos, del mismo alto. */
+.login-brands {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: var(--space-md);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    /* Blanco sólido en ambos temas para que los colores del logo no se apaguen. */
+    background: var(--color-logo-background);
+    box-shadow: var(--shadow-sm);
+}
+
+.login-brand-ulv {
+    background: var(--color-tertiary);
+}
+
+.login-brand img {
+    width: 100%;
+    max-width: 200px;
+    height: 180px;
+    object-fit: contain;
+}
+
+/* Colores más intensos en el logo de Salud ULV. */
+.login-brand:not(.login-brand-ulv) img {
+    filter: saturate(1.6) contrast(1.15);
+}
+
+/* Saludo. */
+.login-header {
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.login-header h1 {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-text-secondary);
+    font-family: var(--font-family);
+    font-size: var(--font-display);
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+.login-header p {
+    font-size: var(--font-body);
+}
+
+/* Formulario: campos uno debajo de otro. */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.login-form h2 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-title);
+    font-weight: 700;
+}
+
+.login-form .button {
+    margin-top: var(--space-sm);
+}
+
+/* Aviso de privacidad. */
+.login-privacy {
+    margin-top: var(--space-sm);
+    color: var(--color-text-primary);
+    font-size: var(--font-details);
+}
+
+.login-privacy a {
+    color: inherit;
+    font-weight: 700;
+}
+
+/* La adaptación a tablet y móvil está en shared/themes/responsive.css. */

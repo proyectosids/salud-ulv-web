@@ -1,8 +1,8 @@
 import type { Anthropometric } from "../../../models/anthropometric";
 
-
+// UC-301: un fallo lanza ApiError en lugar de devolver null.
 export interface IListAllAnthropometrics {
-    execute(): Promise<Anthropometric[] | null>;
+    execute(): Promise<Anthropometric[]>;
 }
 
 export interface IListAnthroByUserCode {

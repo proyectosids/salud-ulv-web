@@ -1,0 +1,114 @@
+/* UC-002: tokens tomados de la app móvil
+   (color_palettes.dart, spacers.dart, fonts_size.dart, shadows.dart). */
+/* Tema claro: colores, espacios, radios, letra y sombra. */
+:root {
+    --color-background: #ebebeb;
+    --color-surface: #fafafa;
+    --color-primary: #e4ec81;
+    --color-on-primary: #9bc43c;
+    --color-secondary: #56992f;
+    --color-on-secondary: #1b693c;
+    --color-tertiary: #115566;
+    --color-on-tertiary: #e4be26;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #4e4e4e;
+    --color-text-alt: #f2f2f2;
+    --color-success: #159121;
+    --color-danger: #c81919;
+    --color-border: #e5e7eb;
+    --color-button-text: var(--color-on-tertiary);
+    /* Fondo del logo y de la sección elegida del menú: un tono claro del color
+       del tema. Claro en los dos modos porque el logo tiene letras oscuras. */
+    --color-logo-background: color-mix(in srgb, var(--color-tertiary) 12%, #ffffff);
+    --color-on-dark: #ffffff;
+    /* Gráficas: paleta validada para daltonismo sobre --color-surface. */
+    --color-chart-bar: var(--color-tertiary);
+    --chart-1: #2a78d6;
+    --chart-2: #eb6834;
+    --chart-3: #1baf7a;
+    --chart-4: #eda100;
+    --chart-5: #e87ba4;
+    --chart-6: #008300;
+    --chart-7: #6250d6;
+    --chart-8: #e34948;
+    --chart-other: #6b6b6b;
+    --chart-none: #c4c4c4;
+    /* Gráficas avanzadas, con los colores que usa la app. */
+    --color-plot-stroke: var(--color-secondary);
+    --color-plot-fill: var(--color-primary);
+    --color-plot-accent: var(--color-tertiary);
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+    --font-display: 32px;
+    --font-title: 20px;
+    --font-body: 16px;
+    --font-caption: 14px;
+    --font-details: 12px;
+    --font-family: "Commissioner", system-ui, sans-serif;
+
+    --shadow-sm: 0 2.5px 15px rgb(117 117 117 / 14%), 0 1px 27px -1px rgb(117 117 117 / 5%);
+}
+
+/* Tema oscuro: solo cambia colores y sombra. Perfil: lo decide data-theme, que
+   pone theme-services según lo elegido (o según el sistema). */
+:root[data-theme="dark"] {
+    --color-background: #151912;
+    --color-surface: #212121;
+    --color-primary: #056232;
+    --color-on-primary: #0cae1f;
+    --color-secondary: #0c665d;
+    --color-on-secondary: #0a6955;
+    --color-tertiary: #0d4883;
+    --color-on-tertiary: #0b125b;
+    --color-text-primary: #f2f2f2;
+    --color-text-secondary: #cacaca;
+    --color-text-alt: #1a1a1a;
+    --color-success: #83dd30;
+    --color-danger: #d5573e;
+    --color-border: #c7c7c7;
+    /* El onTertiary oscuro no se lee sobre el botón: se usa el texto claro. */
+    --color-button-text: var(--color-text-primary);
+    /* En oscuro, el tono del logo es algo más marcado para no deslumbrar. */
+    --color-logo-background: color-mix(in srgb, var(--color-tertiary) 22%, #ffffff);
+    --color-chart-bar: #3987e5;
+    --chart-1: #3987e5;
+    --chart-2: #d95926;
+    --chart-3: #199e70;
+    --chart-4: #c98500;
+    --chart-5: #d55181;
+    --chart-6: #0ca30c;
+    --chart-7: #9085e9;
+    --chart-8: #e66767;
+    --chart-other: #a8a8a8;
+    --chart-none: #5a5a5a;
+    /* Sobre fondo oscuro se usan tonos más claros para que se lean. */
+    --color-plot-stroke: var(--color-on-primary);
+    --color-plot-fill: var(--color-on-primary);
+    --color-plot-accent: #3987e5;
+    --shadow-sm: 0 2.5px 15px rgb(0 0 0 / 22%), 0 1px 27px -1px rgb(0 0 0 / 8%);
+}
+
+/* Perfil: que los controles del navegador y los colores de index.css sigan el
+   tema elegido aunque el dispositivo tenga otro. */
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+:root[data-theme] {
+    --text: var(--color-text-secondary);
+    --text-h: var(--color-text-primary);
+    --bg: var(--color-background);
+}

@@ -4,11 +4,12 @@
 // import viteLogo from './assets/vite.svg'
 
 import './App.css'
-import MainWrapper from './features/presentation/screens/mainWrapper';
+// UC-002: la entrada es el control de sesión; mainWrapper queda sin conectar.
+import { AuthGate } from './features/presentation/screens/auth/auth-gate';
 // import { ListAnthropometricPage } from './features/presentation/screens/anthropometrics/listAll-screen'
 
 function App() {
-  return <MainWrapper />;
+  return <AuthGate />;
 }
 
 export default App;

@@ -1,0 +1,171 @@
+/* Perfil: las paletas de la app (color_palettes.dart). Solo cambian los colores de
+   acento; fondos, textos, bordes, avisos y las series de las gráficas no cambian.
+   "Original" no necesita reglas: es la de theme.css.
+
+   En oscuro la app usa tonos pastel en tertiary. El panel escribe en blanco sobre
+   tertiary (menú, botones, encabezados de tabla), así que aquí toma el tono medio
+   (primary de la app) y los pasteles quedan para iconos, contornos y gráficas. */
+
+:root[data-palette="logo"] {
+    --color-primary: #dceba8;
+    --color-on-primary: #a5d48f;
+    --color-secondary: #04708f;
+    --color-on-secondary: #03536b;
+    --color-tertiary: #0c4a5e;
+    --color-on-tertiary: #ffd0b5;
+    --color-button-text: var(--color-on-tertiary);
+}
+
+:root[data-theme="dark"][data-palette="logo"] {
+    --color-primary: #34664b;
+    --color-on-primary: #8fd3e8;
+    --color-secondary: #8fd3e8;
+    --color-on-secondary: #c4ecf6;
+    --color-tertiary: #34664b;
+    --color-on-tertiary: #8fd3e8;
+    --color-button-text: var(--color-text-primary);
+    --color-plot-stroke: #8fd3e8;
+    --color-plot-fill: #8fd3e8;
+}
+
+:root[data-palette="cyan"] {
+    --color-primary: #c3ecef;
+    --color-on-primary: #8fd6dc;
+    --color-secondary: #0b7782;
+    --color-on-secondary: #085962;
+    --color-tertiary: #24506e;
+    --color-on-tertiary: #ffcbbf;
+    --color-button-text: var(--color-on-tertiary);
+}
+
+:root[data-theme="dark"][data-palette="cyan"] {
+    --color-primary: #25656c;
+    --color-on-primary: #95dee4;
+    --color-secondary: #95dee4;
+    --color-on-secondary: #cdf2f4;
+    --color-tertiary: #25656c;
+    --color-on-tertiary: #95dee4;
+    --color-button-text: var(--color-text-primary);
+    --color-plot-stroke: #95dee4;
+    --color-plot-fill: #95dee4;
+}
+
+:root[data-palette="green"] {
+    --color-primary: #d3edcb;
+    --color-on-primary: #a4d89a;
+    --color-secondary: #39773f;
+    --color-on-secondary: #27562d;
+    --color-tertiary: #1d574c;
+    --color-on-tertiary: #f8cbd6;
+    --color-button-text: var(--color-on-tertiary);
+}
+
+:root[data-theme="dark"][data-palette="green"] {
+    --color-primary: #396640;
+    --color-on-primary: #aedda3;
+    --color-secondary: #aedda3;
+    --color-on-secondary: #daf2d4;
+    --color-tertiary: #396640;
+    --color-on-tertiary: #aedda3;
+    --color-button-text: var(--color-text-primary);
+    --color-plot-stroke: #aedda3;
+    --color-plot-fill: #aedda3;
+}
+
+:root[data-palette="yellow"] {
+    --color-primary: #fdf0ae;
+    --color-on-primary: #f7dc7a;
+    --color-secondary: #816300;
+    --color-on-secondary: #5c4600;
+    --color-tertiary: #474180;
+    --color-on-tertiary: #fce588;
+    --color-button-text: var(--color-on-tertiary);
+}
+
+:root[data-theme="dark"][data-palette="yellow"] {
+    --color-primary: #6e5b19;
+    --color-on-primary: #f3da7c;
+    --color-secondary: #f3da7c;
+    --color-on-secondary: #fbeebb;
+    --color-tertiary: #6e5b19;
+    --color-on-tertiary: #f3da7c;
+    --color-button-text: var(--color-text-primary);
+    --color-plot-stroke: #f3da7c;
+    --color-plot-fill: #f3da7c;
+}
+
+:root[data-palette="violet"] {
+    --color-primary: #e4d9f6;
+    --color-on-primary: #c6b0ec;
+    --color-secondary: #6d4dad;
+    --color-on-secondary: #4e3585;
+    --color-tertiary: #3b3270;
+    --color-on-tertiary: #f8e7a0;
+    --color-button-text: var(--color-on-tertiary);
+}
+
+:root[data-theme="dark"][data-palette="violet"] {
+    --color-primary: #654f9b;
+    --color-on-primary: #cbb8f2;
+    --color-secondary: #cbb8f2;
+    --color-on-secondary: #e9e0fb;
+    --color-tertiary: #654f9b;
+    --color-on-tertiary: #cbb8f2;
+    --color-button-text: var(--color-text-primary);
+    --color-plot-stroke: #cbb8f2;
+    --color-plot-fill: #cbb8f2;
+}
+
+:root[data-palette="orange"] {
+    --color-primary: #ffdfc7;
+    --color-on-primary: #ffc093;
+    --color-secondary: #a44d18;
+    --color-on-secondary: #79370f;
+    --color-tertiary: #215474;
+    --color-on-tertiary: #ffdc9c;
+    --color-button-text: var(--color-on-tertiary);
+}
+
+:root[data-theme="dark"][data-palette="orange"] {
+    --color-primary: #894d29;
+    --color-on-primary: #ffc29a;
+    --color-secondary: #ffc29a;
+    --color-on-secondary: #ffe2cf;
+    --color-tertiary: #894d29;
+    --color-on-tertiary: #ffc29a;
+    --color-button-text: var(--color-text-primary);
+    --color-plot-stroke: #ffc29a;
+    --color-plot-fill: #ffc29a;
+}
+
+:root[data-palette="pink"] {
+    --color-primary: #fbd9e6;
+    --color-on-primary: #f4aec6;
+    --color-secondary: #a93d69;
+    --color-on-secondary: #802c4e;
+    --color-tertiary: #2b6357;
+    --color-on-tertiary: #cbf0dd;
+    --color-button-text: var(--color-on-tertiary);
+}
+
+:root[data-theme="dark"][data-palette="pink"] {
+    --color-primary: #8e4462;
+    --color-on-primary: #f6b5cc;
+    --color-secondary: #f6b5cc;
+    --color-on-secondary: #fce0ea;
+    --color-tertiary: #8e4462;
+    --color-on-tertiary: #f6b5cc;
+    --color-button-text: var(--color-text-primary);
+    --color-plot-stroke: #f6b5cc;
+    --color-plot-fill: #f6b5cc;
+}
+
+/* Muestras para elegir la paleta (secundario y terciario de cada una, en claro). */
+.swatch-original { background: linear-gradient(135deg, #56992f 50%, #115566 50%); }
+.swatch-logo { background: linear-gradient(135deg, #04708f 50%, #0c4a5e 50%); }
+.swatch-cyan { background: linear-gradient(135deg, #0b7782 50%, #24506e 50%); }
+.swatch-green { background: linear-gradient(135deg, #39773f 50%, #1d574c 50%); }
+.swatch-yellow { background: linear-gradient(135deg, #816300 50%, #474180 50%); }
+.swatch-violet { background: linear-gradient(135deg, #6d4dad 50%, #3b3270 50%); }
+.swatch-orange { background: linear-gradient(135deg, #a44d18 50%, #215474 50%); }
+.swatch-pink { background: linear-gradient(135deg, #a93d69 50%, #2b6357 50%); }

@@ -1,0 +1,54 @@
+/* UC-001: registro. El marco y el formulario vienen de login-screen.css; el
+   botón de enlace y los requisitos de la contraseña, de shared/components. */
+
+/* Enlaces del inicio de sesión y del registro. */
+.login-form .link-button,
+.auth-footer .link-button {
+    padding: var(--space-xs);
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+}
+
+.auth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.auth-footer {
+    margin-top: var(--space-md);
+    font-size: var(--font-caption);
+    text-align: center;
+}
+
+.auth-occupation {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+}
+
+/* Enlaces de las tiendas. */
+.store-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.store-links li {
+    padding: var(--space-sm) var(--space-md);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.store-links a {
+    color: var(--color-text-primary);
+    font-weight: 700;
+}

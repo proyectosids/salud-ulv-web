@@ -1,0 +1,408 @@
+/* Adaptación a distintas pantallas. Todos los puntos de corte viven aquí.
+   Se importa al final (main.tsx) para tener prioridad sobre los estilos base.
+
+   Computadora y laptop  más de 1024px   estilos base de cada componente
+   Tableta horizontal    861px a 1024px  el detalle se abre encima, a un lado
+   Tableta vertical      601px a 860px   el menú pasa arriba, con botón "Menú"
+   Celular               hasta 600px     detalle desde abajo y tablas con la
+                                         primera columna fija
+   Además: pantallas táctiles y pantallas de poca altura.
+
+   Las gráficas no necesitan puntos de corte: se dibujan al ancho de su caja. */
+
+/* ---------- Todas las pantallas ---------- */
+/* Ocupa todo el ancho y quita los bordes laterales de index.css. */
+#root {
+    width: 100%;
+    border-inline: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- Tableta ---------- */
+@media (max-width: 1024px) {
+    .login-content {
+        grid-template-columns: 220px minmax(0, 520px);
+    }
+
+    .login-content .card {
+        padding: var(--space-lg) var(--space-xl);
+    }
+
+    .panel .side-menu {
+        flex-basis: 190px;
+    }
+
+    /* Las cifras avanzadas pasan debajo de la gráfica. */
+    .advanced-body {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .advanced-side {
+        display: grid;
+        flex-basis: auto;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    }
+
+    .advanced-side h3 {
+        grid-column: 1 / -1;
+    }
+
+    .list-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* El detalle se abre encima del listado, para que se vea al elegir. */
+    .detail-panel {
+        position: fixed;
+        top: var(--space-sm);
+        right: var(--space-sm);
+        bottom: var(--space-sm);
+        z-index: 30;
+        width: min(340px, calc(100% - 2 * var(--space-sm)));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: var(--radius-lg);
+        background: var(--color-surface);
+        box-shadow: 0 8px 32px rgb(0 0 0 / 35%);
+    }
+
+    .detail-panel > .card {
+        box-shadow: none;
+    }
+
+    /* "Cerrar" queda a la vista aunque el detalle se desplace. */
+    .detail-header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: var(--space-xs) 0;
+        background: var(--color-surface);
+    }
+}
+
+/* ---------- Tableta vertical ---------- */
+@media (max-width: 860px) {
+    /* Los logos pasan arriba. */
+    .login-content {
+        grid-template-columns: minmax(0, 540px);
+    }
+
+    .login-brands {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .login-brand img {
+        height: 120px;
+    }
+
+    /* El menú del panel pasa arriba: logo y botón "Menú". */
+    .panel {
+        flex-direction: column;
+        gap: var(--space-sm);
+        padding: var(--space-sm);
+    }
+
+    .panel .side-menu {
+        position: sticky;
+        top: var(--space-sm);
+        z-index: 20;
+        flex: none;
+        align-self: stretch;
+        gap: var(--space-sm);
+        height: auto;
+        max-height: calc(100svh - 2 * var(--space-sm));
+        padding: var(--space-sm);
+    }
+
+    .side-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+    }
+
+    .side-logo {
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--radius-md);
+    }
+
+    .side-logo img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .side-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-height: 44px;
+        padding: 0 var(--space-md);
+        border: 1px solid color-mix(in srgb, var(--color-on-dark) 45%, transparent);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--color-on-dark);
+        font: inherit;
+        font-size: var(--font-body);
+        cursor: pointer;
+    }
+
+    .side-sections {
+        display: none;
+        gap: var(--space-sm);
+    }
+
+    .side-menu.is-open .side-sections {
+        display: flex;
+    }
+
+    .side-bottom {
+        margin-top: 0;
+        padding-top: var(--space-sm);
+        border-top: 1px solid color-mix(in srgb, var(--color-on-dark) 30%, transparent);
+    }
+
+    .profile-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+    .login-content .card {
+        padding: var(--space-lg) var(--space-md);
+    }
+
+    .login-brand {
+        padding: var(--space-sm);
+    }
+
+    .login-brand img {
+        height: 100px;
+    }
+
+    .login-header h1 {
+        font-size: 28px;
+    }
+
+    /* Con menos de 16px, iOS amplía la página al tocar un campo. */
+    .field-box input,
+    .field-box select,
+    .page .field-box select {
+        font-size: var(--font-body);
+    }
+
+    /* Áreas táctiles cómodas. */
+    .button {
+        min-height: 44px;
+    }
+
+    .page .card,
+    .profile .card,
+    .modal {
+        padding: var(--space-md);
+    }
+
+    .page h1,
+    .profile h1 {
+        font-size: 26px;
+    }
+
+    .page h2,
+    .profile h2 {
+        font-size: 18px;
+    }
+
+    /* Los botones de la sección se reparten el ancho. */
+    .page-actions {
+        flex: 1 1 100%;
+        gap: var(--space-sm);
+    }
+
+    .page-actions .button {
+        flex: 1 1 auto;
+    }
+
+    /* Filtros cortos en dos columnas; la búsqueda ocupa todo el ancho. */
+    .person-filters {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+        align-items: end;
+        gap: var(--space-sm) var(--space-sm);
+    }
+
+    .person-filters .field:has(input[type="search"]) {
+        grid-column: 1 / -1;
+    }
+
+    .list-sort {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+        align-items: end;
+        gap: var(--space-sm);
+    }
+
+    .list-sort .field {
+        min-width: 0;
+    }
+
+    .group-filter {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Los selectores segmentados ocupan todo el ancho. */
+    .segmented {
+        display: flex;
+    }
+
+    .control-bar .segmented,
+    .scope-control .segmented {
+        width: 100%;
+    }
+
+    .segmented button {
+        flex: 1 1 auto;
+        padding: 0 var(--space-sm);
+    }
+
+    .stat-tile strong {
+        font-size: 22px;
+    }
+
+    /* Datos en dos columnas; el correo ocupa todo el ancho. */
+    .fact-list {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+        gap: var(--space-sm) var(--space-md);
+    }
+
+    .fact-list .is-wide {
+        grid-column: 1 / -1;
+    }
+
+    .charts-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Flechas a los lados del periodo y el conteo debajo. */
+    .period-picker .field {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .period-picker p {
+        flex-basis: 100%;
+        margin: 0;
+    }
+
+    /* El detalle sube desde abajo. */
+    .detail-panel {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-height: 75svh;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .detail-panel > .card {
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    /* La tabla de atributos cabe sin desplazarse. */
+    .attribute-table th,
+    .attribute-table td {
+        padding: var(--space-sm) var(--space-xs);
+        font-size: var(--font-details);
+        white-space: normal;
+    }
+
+    /* La tabla ya se desplaza de lado: columnas más anchas, filas más bajas. */
+    .data-table td.is-wrap {
+        min-width: 180px;
+    }
+
+    /* Al desplazar una tabla de lado, la primera columna se queda a la vista.
+       La de atributos no: sus filas no empiezan en la misma columna. */
+    .data-table:not(.attribute-table) tr > :first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: var(--color-surface);
+    }
+
+    .data-table:not(.attribute-table) thead tr > :first-child {
+        z-index: 2;
+        background: var(--color-tertiary);
+    }
+
+    .data-table:not(.attribute-table) tbody tr.is-selected > :first-child,
+    .data-table:not(.attribute-table) tbody tr:hover > :first-child,
+    .data-table:not(.attribute-table) tbody tr.chi-total > :first-child {
+        background: var(--color-background);
+    }
+
+    /* Sin desplazamiento vertical dentro de otro: la tabla crece con la página. */
+    .anthro .table-scroll,
+    .exercises .table-scroll,
+    .export .table-scroll,
+    .groups .table-scroll {
+        max-height: none;
+    }
+
+    .compare-list {
+        max-height: 50svh;
+    }
+
+    .compare-export .button {
+        flex: 1;
+    }
+
+    /* El nombre de cada grupo no se parte palabra por palabra. */
+    .compare .compare-table thead th:not(:first-child) {
+        min-width: 130px;
+    }
+
+    .export-step h2 {
+        flex-basis: 100%;
+    }
+
+    .export-sheet-frame,
+    .export-sheet {
+        padding: var(--space-sm);
+    }
+
+    .chi-guide dl div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
+/* ---------- Pantallas táctiles ---------- */
+@media (pointer: coarse) {
+    .pagination button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .segmented button,
+    .chip,
+    .link-button.chips-all,
+    .group-image-chip {
+        min-height: 44px;
+    }
+}
+
+/* ---------- Poca altura (celular acostado) ---------- */
+@media (max-height: 500px) {
+    .login-brand img {
+        height: 80px;
+    }
+
+    .login-header {
+        margin-bottom: var(--space-sm);
+    }
+}

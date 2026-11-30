@@ -5,13 +5,11 @@ import type { IListAllAnthropometrics } from "../../repos/usecases/anthro-usecas
 
 export class ListAllAnthropometricsUseCase implements IListAllAnthropometrics{
     private readonly repo: IAnthroRepo;
-    
+
     constructor(repo: IAnthroRepo ){this.repo = repo}
 
-    async execute(): Promise<Anthropometric[] | null>{
-        const anthroList = await this.repo.listAll();
-        if(anthroList == null) return null;
-
-        return anthroList;
+    // UC-301: la lista vacía es una respuesta válida; los fallos se propagan.
+    execute(): Promise<Anthropometric[]>{
+        return this.repo.listAll();
     }
 }

@@ -1,0 +1,65 @@
+/* Solo lo propio de Usuarios. Los estilos que usaban todas las secciones
+   (página, filtros, listados, tablas y detalle) pasaron a shared/components. */
+
+/* Atributos: cada uno es un bloque, sin resaltar filas sueltas. */
+.attribute-table tbody th {
+    border-right: 1px solid var(--color-border);
+    vertical-align: top;
+}
+
+.attribute-table tbody + tbody {
+    border-top: 2px solid var(--color-tertiary);
+}
+
+.attribute-table tbody tr:hover {
+    background: transparent;
+}
+
+.attribute-table tbody td:hover,
+.attribute-table tbody td:hover ~ td {
+    background: var(--color-background);
+}
+
+/* Gráficas lado a lado y, debajo, estadísticas de edad. */
+.charts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-xl);
+    margin: var(--space-md) 0 var(--space-lg);
+}
+
+/* Bloque de estadísticas avanzadas. */
+.advanced {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+.advanced h3 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: var(--font-body);
+}
+
+.advanced-body {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+
+.advanced-body .chart {
+    flex: 1;
+}
+
+/* Panel lateral de cifras junto a la gráfica. */
+.advanced-side {
+    display: flex;
+    flex: 0 0 200px;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+/* La adaptación a tablet y móvil está en shared/themes/responsive.css. */

@@ -1,0 +1,142 @@
+/* UC-503: imagen del grupo. Siempre 16:9, como se ve en la app. */
+
+.group-picture {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+}
+
+.group-picture-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-tertiary);
+    color: var(--color-on-dark);
+    font-size: var(--font-caption);
+}
+
+.group-picture.is-movable {
+    cursor: grab;
+    touch-action: none;
+}
+
+.group-picture.is-movable:active {
+    cursor: grabbing;
+}
+
+.group-image {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.group-image p {
+    margin: 0;
+}
+
+.group-image-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+}
+
+/* La imagen con sus controles encima. */
+.group-image-frame {
+    position: relative;
+    border-radius: var(--radius-lg);
+}
+
+/* Se está arrastrando un archivo sobre la imagen. */
+.group-image-frame.is-over {
+    outline: 3px dashed var(--color-secondary);
+    outline-offset: 3px;
+}
+
+/* Sin imagen, todo el recuadro es el botón para agregarla. */
+.group-image-add {
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: 0;
+    border: 0;
+    font: inherit;
+    font-size: var(--font-caption);
+    cursor: pointer;
+}
+
+.group-image-add small {
+    font-size: var(--font-details);
+    opacity: 0.8;
+}
+
+.group-image-overlay {
+    position: absolute;
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.group-image-chip,
+.group-image-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 32px;
+    padding: 0 var(--space-sm);
+    border: 0;
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-details);
+}
+
+.group-image-chip {
+    cursor: pointer;
+}
+
+.group-image-chip:focus-visible,
+.group-image-add:focus-visible,
+.group-picture.is-movable:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+.group-image-hint {
+    position: absolute;
+    bottom: var(--space-sm);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Encabezado: la imagen a un lado y las cifras al otro; en pantallas
+   angostas, una debajo de la otra. */
+.group-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-lg);
+}
+
+.group-overview > .group-image {
+    flex: 1 1 280px;
+    max-width: 420px;
+}
+
+.group-overview > .group-overview-data {
+    flex: 999 1 320px;
+    min-width: 0;
+}
+
+/* Tarjetas de la comparación. */
+.compare-card-picture {
+    margin-bottom: var(--space-md);
+}

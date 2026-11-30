@@ -1,0 +1,11 @@
+/* Solo lo propio de Ejercicios; lo común es de shared/components. */
+
+/* Cifras con decimales: la columna del valor necesita más ancho. */
+.exercises .bar-chart li {
+    grid-template-columns: minmax(90px, 40%) 1fr 56px;
+}
+
+/* La dona va sola: la leyenda no se estira a todo lo ancho. */
+.exercises .donut-legend {
+    flex: 0 1 380px;
+}

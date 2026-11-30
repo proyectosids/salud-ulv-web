@@ -1,0 +1,230 @@
+/* UC-502: comparar grupos. Las tarjetas, campos, tablas y gráficas son de
+   shared/components. */
+
+.compare-back {
+    align-self: flex-start;
+}
+
+/* Lista de grupos y, a un lado, los elegidos. */
+.compare-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+
+.compare-pick-list {
+    flex: 999 1 480px;
+    min-width: 0;
+}
+
+.compare-pick-chosen {
+    flex: 1 1 280px;
+}
+
+.compare-list {
+    max-height: 560px;
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.compare-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    min-height: 44px;
+    padding-right: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+}
+
+.compare-list label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+    padding: var(--space-xs) 0;
+    cursor: pointer;
+}
+
+.compare-list label span,
+.compare-list label small {
+    display: block;
+}
+
+.compare-list input,
+.compare-slot input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-tertiary);
+}
+
+.compare-list small {
+    color: var(--color-text-secondary);
+    font-size: var(--font-details);
+}
+
+.compare-list li:has(input:disabled) label {
+    cursor: default;
+    opacity: 0.55;
+}
+
+/* Sangría según el organigrama. */
+.compare-list .compare-depth-1 { padding-left: var(--space-lg); }
+.compare-list .compare-depth-2 { padding-left: var(--space-xxl); }
+.compare-list .compare-depth-3 { padding-left: calc(var(--space-xxl) + var(--space-lg)); }
+
+.compare-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+}
+
+.compare-slot label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.compare .compare-pick-chosen .button {
+    margin-top: var(--space-md);
+}
+
+/* Aquí un botón deshabilitado no está cargando: falta elegir. */
+.compare .button:disabled {
+    cursor: not-allowed;
+}
+
+.compare .series-dot {
+    margin-right: var(--space-sm);
+}
+
+.compare .series-keys .series-dot {
+    margin-right: 0;
+}
+
+/* Una tarjeta por grupo comparado. */
+.compare-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-md);
+}
+
+.compare-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.compare-card-title h2 {
+    min-width: 0;
+}
+
+.compare .compare-cards .fact-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: var(--space-md);
+}
+
+.compare-badge {
+    padding: 2px var(--space-sm);
+    border-radius: 999px;
+    background: var(--color-tertiary);
+    color: var(--color-on-dark);
+    font-size: var(--font-details);
+    font-weight: 700;
+}
+
+/* Cifras por grupo; las columnas de cambio van sobre otro fondo. */
+.compare .compare-table td {
+    white-space: nowrap;
+}
+
+.compare .compare-table td small {
+    display: block;
+    color: var(--color-text-secondary);
+    font-size: var(--font-details);
+}
+
+.compare .compare-table td.is-change {
+    background: var(--color-background);
+}
+
+.compare .compare-table tbody th {
+    text-align: left;
+}
+
+.compare-wide {
+    grid-column: 1 / -1;
+}
+
+/* Una dona por grupo. */
+.compare-donuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-lg);
+}
+
+.compare-donuts .donut {
+    flex-direction: column;
+    justify-content: center;
+}
+
+.compare-donuts .donut svg {
+    width: 150px;
+    height: 150px;
+}
+
+.compare-donuts .donut-legend {
+    align-self: stretch;
+    flex: none;
+}
+
+.compare .bar-chart li {
+    grid-template-columns: minmax(90px, 40%) 1fr 56px;
+}
+
+/* El botón no se parte en varias líneas junto a un nombre largo. */
+.compare-card-title .link-button,
+.compare-card-title .compare-badge {
+    flex: none;
+    white-space: nowrap;
+}
+
+.compare-card-title {
+    flex-wrap: wrap;
+}
+
+/* A todo lo ancho, la gráfica no crece de más. */
+.compare-wide > .chart {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+/* Las donas por grupo ocupan todo el ancho; las demás gráficas llenan el hueco. */
+.compare .chart-layout:not(.is-single) {
+    grid-auto-flow: dense;
+}
+
+.compare .chart-layout > div:has(.compare-donuts) {
+    grid-column: 1 / -1;
+}
+
+/* UC-602: botón Exportar arriba de la comparación. */
+.compare-export {
+    display: flex;
+    justify-content: flex-end;
+}

@@ -1,0 +1,62 @@
+/* Ventanas (components/modal). Antes estaban en profile-screen.css. */
+
+.modal {
+    box-sizing: border-box;
+    width: min(440px, calc(100vw - 2 * var(--space-md)));
+    max-height: calc(100svh - 2 * var(--space-lg));
+    padding: var(--space-lg);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-caption);
+    text-align: left;
+}
+
+.modal::backdrop {
+    background: rgb(0 0 0 / 45%);
+}
+
+/* `dialog.modal`: gana a los h2 de la pantalla donde se abre. */
+dialog.modal > h2 {
+    margin: 0 0 var(--space-md);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-title);
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+/* Datos que se confirman. */
+.modal dt {
+    color: var(--color-text-secondary);
+    font-size: var(--font-details);
+}
+
+.modal dd {
+    margin: 0 0 var(--space-sm);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.modal-form p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}

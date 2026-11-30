@@ -1,0 +1,49 @@
+/* UC-501: sección Grupos. Solo lo propio; la página, los selectores, los
+   listados y las tablas son de shared/components. */
+
+/* Grupo de actividad, dentro de la tarjeta de filtros. */
+.group-choice {
+    margin-bottom: var(--space-md);
+}
+
+.group-heading h2 {
+    margin: 0;
+}
+
+.group-heading p {
+    margin-top: var(--space-xs);
+}
+
+/* Cifras con decimales: la columna del valor necesita más ancho. */
+.groups .bar-chart li {
+    grid-template-columns: minmax(90px, 40%) 1fr 56px;
+}
+
+/* La dona de la vista previa cabe en su panel. */
+.groups .detail-panel .donut {
+    justify-content: center;
+}
+
+.groups .detail-panel .chart {
+    margin-top: var(--space-md);
+}
+
+.groups .detail-panel .donut svg {
+    width: 160px;
+    height: 160px;
+}
+
+/* Porcentaje del grupo con su barra. */
+.share {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+}
+
+.share-track {
+    width: 64px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--color-background);
+}

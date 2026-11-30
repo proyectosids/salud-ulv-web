@@ -1,0 +1,89 @@
+/* Menú lateral (components/side-menu). Antes estaba en components.css.
+   La barra de pantallas angostas está en shared/themes/responsive.css. */
+
+.side-menu {
+    flex: 0 0 220px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    box-sizing: border-box;
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    background: var(--color-tertiary);
+    box-shadow: var(--shadow-sm);
+}
+
+.side-logo {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+    background: var(--color-logo-background);
+}
+
+.side-logo img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
+
+/* Botón "Menú": solo en pantallas angostas. */
+.side-toggle {
+    display: none;
+}
+
+.side-sections {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.side-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.side-bottom {
+    margin-top: auto;
+}
+
+.side-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-md);
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-on-dark);
+    font: inherit;
+    font-size: var(--font-body);
+    text-align: left;
+    cursor: pointer;
+}
+
+.side-item small {
+    font-size: 10px;
+}
+
+.side-item[aria-current="page"] {
+    background: var(--color-logo-background);
+    color: var(--color-tertiary);
+    font-weight: 700;
+}
+
+.side-item:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.side-item:focus-visible,
+.side-toggle:focus-visible {
+    outline: 2px solid var(--color-on-primary);
+    outline-offset: 2px;
+}

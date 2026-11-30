@@ -1,0 +1,337 @@
+/* Estilos de los componentes compartidos de página. La mayoría estaba en
+   users-screen.css y user-page.css, aunque los usaban todas las secciones.
+   La adaptación a pantallas está en shared/themes/responsive.css. */
+
+/* ---------- Sección ---------- */
+
+/* Secciones apiladas. */
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.page h1,
+.page h2 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+.page h1 {
+    font-size: var(--font-display);
+}
+
+.page h2 {
+    font-size: var(--font-title);
+}
+
+/* Campos redondeados, como en el diseño. */
+.page .field-box {
+    border-color: var(--color-border);
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+.page .field-box:focus-within {
+    border-color: var(--color-secondary);
+}
+
+.page .field-box input,
+.page .field-box select {
+    padding: var(--space-sm) 0;
+}
+
+/* Título, cifra y botones. */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.page-total {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 999px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.page-total strong {
+    color: var(--color-text-primary);
+    font-size: var(--font-title);
+}
+
+/* Aviso de error con el botón Reintentar. */
+.error-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+/* ---------- Filtros, selectores y recuadros ---------- */
+
+/* Campos en columnas que se acomodan solas. */
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-md);
+}
+
+.field-grid.is-spaced {
+    margin: var(--space-md) 0;
+}
+
+/* Selectores segmentados sobre el fondo de la página. */
+.control-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.control-bar .segmented {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Recuadros de cifras. */
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: var(--space-sm);
+}
+
+.tile-grid.is-spaced {
+    margin: var(--space-md) 0;
+}
+
+.tile-grid.is-raised .stat-tile {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Pares dato-valor en columnas. */
+.fact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: var(--space-md);
+    margin: var(--space-md) 0 0;
+}
+
+.fact-list .is-wide {
+    grid-column: span 2;
+}
+
+.fact-list dt {
+    font-size: var(--font-details);
+}
+
+.fact-list dd {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.fact-list a {
+    color: inherit;
+}
+
+/* ---------- Listados y detalle ---------- */
+
+/* Listado y panel de detalle lado a lado. */
+.list-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+
+.list-layout > .card {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Título del listado, paginación, orden y conteo. */
+.list-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.list-sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin: var(--space-md) 0;
+}
+
+.list-sort .field {
+    min-width: 180px;
+}
+
+.list-count {
+    margin-top: var(--space-sm);
+    font-size: var(--font-details);
+}
+
+/* Panel de detalle de una persona. */
+.detail-panel {
+    flex: 0 0 260px;
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.detail-panel dl {
+    margin: var(--space-md) 0 0;
+}
+
+.detail-panel dl div {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.detail-panel dt {
+    font-size: var(--font-details);
+}
+
+.detail-panel dd {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Gráficas ---------- */
+
+/* Varias gráficas a la vez, en una o más columnas según el ancho. */
+.chart-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    gap: var(--space-xl) var(--space-lg);
+    margin-top: var(--space-md);
+}
+
+.chart-layout > div {
+    min-width: 0;
+}
+
+/* Una sola gráfica: centrada y contenida. */
+.chart-layout.is-single {
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+}
+
+/* Gráfica que no se puede dibujar. */
+.empty-chart {
+    padding: var(--space-xxl) var(--space-md);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    text-align: center;
+}
+
+/* Nada que mostrar, dentro de una tarjeta. */
+.empty-state {
+    padding: var(--space-xl) var(--space-md);
+    color: var(--color-text-primary);
+    text-align: center;
+}
+
+/* Semana, mes o año elegido. */
+.period-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-sm) var(--space-md);
+}
+
+.period-picker .field {
+    flex: 0 1 340px;
+}
+
+.period-picker p {
+    margin: 0 0 var(--space-sm);
+}
+
+.period-picker button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.period-picker button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ---------- Texto ---------- */
+
+/* Botón con apariencia de enlace. */
+.link-button {
+    padding: var(--space-xs) 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.link-button:disabled {
+    cursor: default;
+    opacity: 0.6;
+    text-decoration: none;
+}
+
+.link-button:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* Requisitos de la contraseña. */
+.password-rules {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-primary);
+    font-size: var(--font-details);
+    text-align: left;
+}
+
+.password-rule-met {
+    color: var(--color-success);
+}
+
+/* Texto solo para lectores de pantalla. */
+.visually-hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

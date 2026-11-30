@@ -1,0 +1,654 @@
+/* Tarjeta. */
+.card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Campos con etiqueta (texto y contraseña). */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    text-align: left;
+}
+
+.field label {
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+}
+
+.field-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0 var(--space-md);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-secondary);
+}
+
+.field-box:focus-within {
+    border-color: var(--color-secondary);
+}
+
+.field-box input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-md) 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-caption);
+}
+
+.field-action {
+    display: flex;
+    padding: var(--space-xs);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-secondary);
+    cursor: pointer;
+}
+
+/* Botones. */
+.button {
+    padding: 10px var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-tertiary);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-button-text);
+    font: inherit;
+    font-size: var(--font-caption);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.button-full {
+    width: 100%;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.button:focus-visible,
+.field-action:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* Aviso de error. */
+.alert {
+    margin: 0;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-md);
+    color: var(--color-danger);
+    font-size: var(--font-caption);
+    text-align: left;
+}
+
+/* Consultar usuarios: selector, paginación, indicadores, gráficas y menú lateral. */
+.field-box select {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-md) 0;
+    border: 0;
+    outline: 0;
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-caption);
+    cursor: pointer;
+}
+
+/* Detalle pequeño de un dato destacado. */
+.stat-tile small {
+    font-size: var(--font-details);
+}
+
+/* Gráficas avanzadas: estilo de la app (rejilla punteada, barras sin relleno).
+   Responsivo: se dibujan al ancho de su caja, sin desplazarse de lado. */
+.plot-box {
+    min-width: 0;
+}
+
+.plot {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.plot-grid {
+    stroke: var(--color-text-secondary);
+    stroke-dasharray: 4 4;
+    stroke-opacity: 0.3;
+}
+
+.plot text {
+    fill: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.plot-bar {
+    fill: transparent;
+    stroke: var(--color-plot-stroke);
+    stroke-width: 2;
+}
+
+.plot-bar:hover {
+    fill: var(--color-plot-fill);
+    fill-opacity: 0.35;
+}
+
+.plot-line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.plot-point {
+    fill: var(--color-plot-fill);
+    stroke: var(--color-plot-stroke);
+    stroke-width: 1.5;
+}
+
+.plot-hit {
+    fill: transparent;
+}
+
+.plot-stop-start { stop-color: var(--color-plot-stroke); }
+.plot-stop-end { stop-color: var(--color-plot-accent); }
+
+/* Paginación. */
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+    font-weight: 700;
+}
+
+.pagination button {
+    min-width: 32px;
+    min-height: 32px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Dato destacado. */
+.stat-tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    font-size: var(--font-caption);
+}
+
+.stat-tile strong {
+    color: var(--color-text-primary);
+    font-size: 28px;
+}
+
+/* Gráficas: título, barras, dona y leyenda. */
+.chart {
+    min-width: 0;
+    margin: 0;
+}
+
+.chart figcaption {
+    margin-bottom: var(--space-md);
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+
+.bar-chart,
+.donut-legend {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bar-chart li {
+    display: grid;
+    grid-template-columns: minmax(90px, 40%) 1fr 36px;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) 0;
+    font-size: var(--font-details);
+}
+
+.bar-chart li:hover {
+    background: var(--color-background);
+}
+
+.bar-track {
+    width: 100%;
+    height: 16px;
+}
+
+.bar-fill {
+    fill: var(--color-chart-bar);
+}
+
+.bar-value {
+    color: var(--color-text-primary);
+    font-weight: 700;
+    text-align: right;
+}
+
+.donut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.donut svg {
+    width: 180px;
+    height: 180px;
+}
+
+.donut circle:hover {
+    stroke-width: 18;
+}
+
+.donut-total {
+    fill: var(--color-text-primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* UC-501: cifra y descripción al centro de la dona. */
+.donut-center {
+    fill: var(--color-text-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.donut-caption {
+    fill: var(--color-text-secondary);
+    font-size: 8px;
+}
+
+.donut-legend {
+    flex: 1 1 200px;
+    font-size: var(--font-details);
+}
+
+.donut-legend li {
+    display: grid;
+    grid-template-columns: 12px 1fr auto;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) 0;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* Colores de la leyenda... */
+.tone-fill-1 { background: var(--chart-1); }
+.tone-fill-2 { background: var(--chart-2); }
+.tone-fill-3 { background: var(--chart-3); }
+.tone-fill-4 { background: var(--chart-4); }
+.tone-fill-5 { background: var(--chart-5); }
+.tone-fill-6 { background: var(--chart-6); }
+.tone-fill-7 { background: var(--chart-7); }
+.tone-fill-8 { background: var(--chart-8); }
+.tone-fill-other { background: var(--chart-other); }
+.tone-fill-none { background: var(--chart-none); }
+
+/* ...y de las porciones de la dona. */
+.tone-stroke-1 { stroke: var(--chart-1); }
+.tone-stroke-2 { stroke: var(--chart-2); }
+.tone-stroke-3 { stroke: var(--chart-3); }
+.tone-stroke-4 { stroke: var(--chart-4); }
+.tone-stroke-5 { stroke: var(--chart-5); }
+.tone-stroke-6 { stroke: var(--chart-6); }
+.tone-stroke-7 { stroke: var(--chart-7); }
+.tone-stroke-8 { stroke: var(--chart-8); }
+.tone-stroke-other { stroke: var(--chart-other); }
+.tone-stroke-none { stroke: var(--chart-none); }
+
+/* El menú lateral está en side-menu.css. */
+.pagination button:focus-visible {
+    outline: 2px solid var(--color-on-primary);
+    outline-offset: 2px;
+}
+
+/* Filtro de grupo en cascada. */
+.group-filter {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+    min-width: 0;
+    margin: var(--space-md) 0 0;
+    padding: var(--space-md) 0 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.group-filter legend {
+    float: left;
+    grid-column: 1 / -1;
+    padding: 0;
+    color: var(--color-text-primary);
+    font-weight: 700;
+    text-align: left;
+}
+
+.group-filter .field {
+    min-width: 0;
+}
+
+.link-button.filter-clear {
+    grid-column: 1 / -1;
+    justify-self: start;
+    color: var(--color-text-primary);
+    font-size: var(--font-details);
+    font-weight: 400;
+}
+
+/* Buscador de grupo y sus resultados. */
+.group-search {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-width: 560px;
+    text-align: left;
+}
+
+.group-search p {
+    font-size: var(--font-details);
+}
+
+.group-matches {
+    margin: 0;
+    padding: var(--space-xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    list-style: none;
+}
+
+.group-matches button {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    padding: var(--space-xs) var(--space-sm);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-caption);
+    text-align: left;
+    cursor: pointer;
+}
+
+.group-matches button:hover,
+.group-matches button:focus-visible {
+    background: var(--color-background);
+}
+
+.group-matches button:focus-visible {
+    outline: 2px solid var(--color-secondary);
+}
+
+.group-matches span {
+    color: var(--color-text-secondary);
+    font-size: var(--font-details);
+}
+
+.field-box select:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+/* UC-601: opciones segmentadas y botones de selección múltiple. */
+.segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    border-radius: 22px;
+    background: var(--color-background);
+}
+
+.segmented button,
+.chip {
+    min-height: 36px;
+    padding: 0 var(--space-md);
+    border-radius: 999px;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-caption);
+    cursor: pointer;
+}
+
+.segmented button {
+    border: 0;
+    background: transparent;
+    font-weight: 700;
+}
+
+.chip {
+    border: 1.5px solid var(--color-tertiary);
+    background: transparent;
+}
+
+.segmented button[aria-pressed="true"],
+.chip[aria-pressed="true"] {
+    background: var(--color-tertiary);
+    color: var(--color-on-dark);
+}
+
+.chips {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+}
+
+.chips legend {
+    padding: 0;
+    color: var(--color-text-primary);
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.chips-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-details);
+}
+
+.link-button.chips-all {
+    min-height: 32px;
+    padding: 0;
+    color: var(--color-text-primary);
+    font-weight: 400;
+}
+
+.chips-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.segmented button:focus-visible,
+.chip:focus-visible,
+.chips-all:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* UC-302: franja del rango normal. */
+.plot-band {
+    fill: var(--chart-6);
+    fill-opacity: 0.14;
+}
+
+/* ---------- Antropometría, Ejercicios y Exportar ---------- */
+
+/* Elegir con qué datos se calculan las estadísticas. */
+.scope-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+
+.scope-control .segmented {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Gráficas más contenidas y centradas. */
+.anthro .chart,
+.exercises .chart {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* La dona, más grande. */
+.anthro .donut,
+.exercises .donut {
+    justify-content: center;
+}
+
+.anthro .donut svg,
+.exercises .donut svg {
+    width: min(320px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.anthro .donut-legend,
+.exercises .donut-legend {
+    font-size: var(--font-caption);
+}
+
+/* ---------- Chi cuadrada ---------- */
+
+/* Cada casilla: el conteo y, debajo, su porcentaje y lo esperado. */
+.chi-table td strong,
+.chi-table td small {
+    display: block;
+}
+
+.chi-table td small {
+    font-size: var(--font-details);
+    color: var(--color-text-secondary);
+}
+
+.chi-table tr.chi-total th,
+.chi-table tr.chi-total td {
+    background: var(--color-background);
+    font-weight: 700;
+}
+
+.chi-warning,
+.chi-verdict,
+.chi-empty {
+    margin: var(--space-md) 0;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 8px;
+    color: var(--color-text-primary);
+}
+
+.chi-warning {
+    background: color-mix(in srgb, var(--color-on-tertiary) 25%, var(--color-surface));
+}
+
+.chi-verdict {
+    background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface));
+    font-weight: 700;
+}
+
+.chi-empty {
+    background: var(--color-background);
+    text-align: center;
+}
+
+.chi-guide {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.chi-guide h3 {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-text-primary);
+    font-size: var(--font-body);
+}
+
+.chi-guide dl {
+    margin: 0 0 var(--space-md);
+    font-size: var(--font-caption);
+}
+
+.chi-guide dl div {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: var(--space-sm);
+    padding: var(--space-xs) 0;
+}
+
+.chi-guide dt {
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+
+.chi-guide dd {
+    margin: 0;
+}
+
+.chi-ranges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+/* El texto de los rangos baja de línea para caber en el teléfono. */
+.chi-ranges .data-table {
+    white-space: normal;
+}

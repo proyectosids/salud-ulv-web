@@ -1,0 +1,57 @@
+/* UC-502: un color fijo por grupo comparado, en gráficas, leyendas y tablas.
+   Son los tres primeros de la paleta validada de theme.css. */
+.series-1 { --series: var(--chart-1); }
+.series-2 { --series: var(--chart-2); }
+.series-3 { --series: var(--chart-3); }
+
+.series-dot {
+    display: inline-block;
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--series);
+}
+
+.bar-fill.series-1,
+.bar-fill.series-2,
+.bar-fill.series-3 {
+    fill: var(--series);
+}
+
+.plot .plot-bar[class*="series-"] {
+    fill: var(--series);
+    stroke: var(--series);
+    stroke-width: 1;
+}
+
+.plot .plot-bar[class*="series-"]:hover {
+    fill-opacity: 0.7;
+}
+
+.plot .plot-line[class*="series-"] {
+    stroke: var(--series);
+}
+
+.plot .plot-point[class*="series-"] {
+    fill: var(--series);
+    stroke: var(--color-surface);
+}
+
+/* Leyenda de los grupos. */
+.series-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-primary);
+    font-size: var(--font-details);
+}
+
+.series-keys li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}

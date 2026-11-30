@@ -1,0 +1,129 @@
+/* Tablas de todo el panel (components/data-table y las de estadísticas).
+   Antes estaban en users-screen.css y components.css. */
+
+/* Se desplazan de lado dentro de su caja si no caben. */
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--color-text-primary);
+    font-size: var(--font-caption);
+    white-space: nowrap;
+    text-align: left;
+}
+
+.data-table caption {
+    padding-bottom: var(--space-sm);
+    font-weight: 700;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.data-table thead th {
+    background: var(--color-tertiary);
+    color: var(--color-on-dark);
+    font-weight: 700;
+    /* Los encabezados y los nombres largos bajan de línea para que quepa. */
+    white-space: normal;
+}
+
+/* Nombres y grupos pueden bajar de línea. */
+.data-table td.is-wrap {
+    min-width: 140px;
+    white-space: normal;
+}
+
+/* Columnas de cifras. */
+.data-table th.is-figure,
+.data-table td.is-figure {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table.is-numeric td {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.data-table.is-numeric thead th:not(:first-child) {
+    text-align: right;
+}
+
+.data-table.is-numeric tbody th {
+    font-weight: 500;
+}
+
+.data-table tr.is-selected,
+.data-table tbody tr:hover {
+    background: var(--color-background);
+}
+
+/* Columnas de texto dentro de una tabla numérica. */
+.data-table.is-numeric thead th.is-text,
+.data-table.is-numeric td.is-text {
+    text-align: left;
+}
+
+/* Tablas anchas o largas: se desplazan dentro de su caja, con la barra siempre
+   a la vista y los encabezados fijos. UC-501: también en Grupos. */
+.anthro .table-scroll,
+.exercises .table-scroll,
+.export .table-scroll,
+.groups .table-scroll {
+    max-height: 70vh;
+    overflow: auto;
+}
+
+.anthro .data-table thead th,
+.exercises .data-table thead th,
+.export .data-table thead th,
+.groups .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* Chrome y Safari: definir la barra la mantiene visible (macOS la ocultaría). */
+.anthro .table-scroll::-webkit-scrollbar,
+.exercises .table-scroll::-webkit-scrollbar,
+.export .table-scroll::-webkit-scrollbar,
+.groups .table-scroll::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.anthro .table-scroll::-webkit-scrollbar-track,
+.exercises .table-scroll::-webkit-scrollbar-track,
+.export .table-scroll::-webkit-scrollbar-track,
+.groups .table-scroll::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: var(--color-background);
+}
+
+.anthro .table-scroll::-webkit-scrollbar-thumb,
+.exercises .table-scroll::-webkit-scrollbar-thumb,
+.export .table-scroll::-webkit-scrollbar-thumb,
+.groups .table-scroll::-webkit-scrollbar-thumb {
+    border: 2px solid var(--color-background);
+    border-radius: 999px;
+    background: var(--color-text-secondary);
+}
+
+/* Firefox. */
+@supports not selector(::-webkit-scrollbar) {
+    .anthro .table-scroll,
+    .exercises .table-scroll,
+    .export .table-scroll,
+    .groups .table-scroll {
+        scrollbar-color: var(--color-text-secondary) var(--color-background);
+    }
+}

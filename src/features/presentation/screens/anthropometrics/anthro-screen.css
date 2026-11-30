@@ -1,0 +1,33 @@
+/* UC-301 y UC-302. Solo lo propio de Antropometría; lo común es de
+   shared/components. */
+.anthro-meta,
+.anthro .detail-panel dd.anthro-range {
+    font-size: var(--font-details);
+}
+
+.anthro .detail-panel dd.anthro-range {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+.anthro .detail-panel .button {
+    margin-top: var(--space-md);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-left: var(--space-sm);
+    font-size: var(--font-caption);
+}
+
+/* Cifras con decimales: la columna del valor necesita más ancho. */
+.anthro .bar-chart li {
+    grid-template-columns: minmax(90px, 40%) 1fr 48px;
+}
+
+/* La dona va sola: la leyenda no se estira a todo lo ancho. */
+.anthro .donut-legend {
+    flex: 0 1 380px;
+}
