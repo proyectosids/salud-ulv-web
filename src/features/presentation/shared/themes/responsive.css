@@ -326,7 +326,13 @@ img {
     }
 
     /* Al desplazar una tabla de lado, la primera columna se queda a la vista.
-       La de atributos no: sus filas no empiezan en la misma columna. */
+       La de atributos no: sus filas no empiezan en la misma columna. Con
+       bordes separados, la línea de cada fila acompaña a la celda fija. */
+    .data-table:not(.attribute-table) {
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
     .data-table:not(.attribute-table) tr > :first-child {
         position: sticky;
         left: 0;
@@ -404,5 +410,34 @@ img {
 
     .login-header {
         margin-bottom: var(--space-sm);
+    }
+}
+
+/* Menú desplegado: las secciones en filas para que quepan todas. */
+@media (max-width: 860px) and (max-height: 500px) {
+    .side-menu .side-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .side-menu .side-item {
+        min-height: 40px;
+    }
+}
+
+/* Pantalla ancha pero baja: el menú lateral se compacta para verse entero. */
+@media (min-width: 861px) and (max-height: 600px) {
+    .side-menu,
+    .side-sections {
+        gap: var(--space-sm);
+    }
+
+    .side-logo img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .side-item {
+        min-height: 36px;
     }
 }

@@ -1,7 +1,7 @@
 // Consultar usuarios (UC_201_consultAll). Solo lectura.
 // Usa los componentes compartidos de encabezado, filtros, listado y errores.
 import { useState } from "react";
-import type { UserQuery } from "../../../../core/application/usecases/export/userTables";
+import { EMPTY_USER_QUERY, type UserQuery } from "../../../../core/application/usecases/export/userTables";
 import type { PersonRequest } from "../export/export-requests";
 import { filterUsers, searchUsers, sortUsers, type SortKey } from "../../../../core/application/usecases/users/filterUsers";
 import { groupWithDescendants } from "../../../../core/application/usecases/users/groupSummary";
@@ -45,11 +45,6 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
     { value: "registeredAt", label: "Fecha de registro" },
 ];
 
-// Búsqueda, filtros y orden al abrir.
-const INITIAL_QUERY: UserQuery = {
-    search: "", groupID: null, memberType: "", gender: "", sortKey: "userCode", order: "asc",
-};
-
 // Pantalla principal: filtros, listado, detalle y estadísticas.
 // UC-601: `onExport` abre la exportación con los filtros y el orden actuales.
 interface UsersScreenProps {
@@ -66,7 +61,7 @@ export function UsersScreen({ onUnauthorized, onExport, onExportUser, viewing, o
     // Datos de la API.
     const { users, groups, loading, error, groupsError, reload } = useUsers(usecases, onUnauthorized);
     // Estado de la pantalla: búsqueda, filtros, orden, página y usuario elegido.
-    const [query, setQuery] = useState<UserQuery>(INITIAL_QUERY);
+    const [query, setQuery] = useState<UserQuery>(EMPTY_USER_QUERY);
     const [page, setPage] = useState(1);
     const [selected, setSelected] = useState<string | null>(null);
 
